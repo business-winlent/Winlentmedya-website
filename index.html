@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winlentmedya — Lead Generation for Growing Brands</title>
+<meta name="description" content="Winlentmedya runs Meta Ads, Google Ads, and email campaigns that turn attention into qualified leads — for niche and ambitious businesses ready to grow.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0B0F14;
+    --ink-soft:#10161D;
+    --hairline:#1E2730;
+    --hairline-soft:rgba(255,255,255,0.08);
+    --paper:#F7F4ED;
+    --paper-dim:#EDE9DE;
+    --amber:#FF6A1A;
+    --amber-soft:rgba(255,106,26,0.14);
+    --green:#3EE08C;
+    --green-soft:rgba(62,224,140,0.14);
+    --slate:#7C8B98;
+    --slate-dark:#4B5560;
+    --white:#FFFFFF;
+
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+
+    --max: 1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--green);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--slate);
+  }
+  .eyebrow .dot{color:var(--amber);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(11,15,20,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    max-width:var(--max);
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--display);
+    font-weight:600;
+    font-size:20px;
+    color:var(--white);
+    letter-spacing:-0.01em;
+  }
+  .logo-mark{
+    width:22px; height:22px;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark svg{width:100%;height:100%;}
+
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-size:14.5px;
+    font-weight:500;
+  }
+  .nav-links a{
+    color:var(--slate);
+    transition:color 0.2s ease;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--paper);}
+
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:0.02em;
+    background:var(--amber);
+    color:var(--ink);
+    padding:10px 18px;
+    border-radius:3px;
+    transition:background 0.2s ease, transform 0.15s ease;
+    border:none;
+  }
+  .nav-cta:hover{background:#ff7a30; transform:translateY(-1px);}
+
+  .nav-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:168px 0 100px;
+    border-bottom:1px solid var(--hairline-soft);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-200px; right:-200px;
+    width:600px; height:600px;
+    background:radial-gradient(circle, rgba(255,106,26,0.10) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(40px, 5.2vw, 64px);
+    line-height:1.05;
+    letter-spacing:-0.015em;
+    color:var(--white);
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:600;
+    background:linear-gradient(100deg, var(--amber) 0%, #ffb27a 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero p.lede{
+    font-size:18px;
+    color:var(--slate);
+    max-width:480px;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .btn-primary{
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:500;
+    background:var(--amber);
+    color:var(--ink);
+    padding:14px 24px;
+    border-radius:3px;
+    transition:background 0.2s ease, transform 0.15s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn-primary:hover{background:#ff7a30; transform:translateY(-1px);}
+  .btn-ghost{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--paper);
+    padding:14px 22px;
+    border:1px solid var(--hairline-soft);
+    border-radius:3px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .btn-ghost:hover{border-color:var(--green); color:var(--green);}
+
+  .hero-meta{
+    margin-top:40px;
+    display:flex;
+    gap:36px;
+  }
+  .hero-meta div{font-family:var(--mono); font-size:12px; color:var(--slate-dark);}
+  .hero-meta strong{display:block; color:var(--paper); font-size:22px; font-family:var(--display); font-weight:500; margin-bottom:2px;}
+
+  /* ---------- FUNNEL SIGNATURE VISUAL ---------- */
+  .funnel-wrap{
+    position:relative;
+    height:420px;
+    z-index:2;
+  }
+  .funnel-wrap svg{width:100%; height:100%; overflow:visible;}
+
+  .channel-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.06em;
+  }
+
+  .flow-line{
+    stroke-dasharray:6 7;
+    animation:dash 1.4s linear infinite;
+  }
+  @keyframes dash{ to { stroke-dashoffset:-130; } }
+
+  .pulse-dot{
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:0.35; r:3; }
+    50%{ opacity:1; r:5; }
+  }
+
+  .lead-glow{
+    animation:glow 2.4s ease-in-out infinite;
+  }
+  @keyframes glow{
+    0%,100%{ filter:drop-shadow(0 0 4px rgba(62,224,140,0.5)); }
+    50%{ filter:drop-shadow(0 0 14px rgba(62,224,140,0.95)); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .flow-line{animation:none;}
+    .pulse-dot{animation:none;}
+    .lead-glow{animation:none;}
+  }
+
+  /* ---------- LOGO / TRUST STRIP ---------- */
+  .trust{
+    padding:40px 0;
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .trust .wrap{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .trust-label{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate-dark);
+    white-space:nowrap;
+  }
+  .trust-tags{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .trust-tags span{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--slate);
+    padding:6px 0;
+    border-bottom:1px solid transparent;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(30px, 3.4vw, 42px);
+    line-height:1.12;
+    color:var(--white);
+    margin-top:14px;
+    letter-spacing:-0.01em;
+  }
+  .section-head p{
+    color:var(--slate);
+    font-size:16.5px;
+    margin-top:16px;
+    max-width:540px;
+  }
+  .dark-on-paper h2, .dark-on-paper .eyebrow, .dark-on-paper p{color:var(--ink);}
+  .dark-on-paper .eyebrow{color:var(--slate-dark);}
+  .dark-on-paper p{color:var(--ink); opacity:0.72;}
+
+  /* ---------- CHANNELS / SERVICES ---------- */
+  .channels{
+    background:var(--paper);
+    color:var(--ink);
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .channel-rail{
+    display:flex;
+    flex-direction:column;
+  }
+  .channel-row{
+    display:grid;
+    grid-template-columns:200px 1fr 1fr;
+    gap:32px;
+    padding:32px 0;
+    border-top:1px solid rgba(11,15,20,0.12);
+    align-items:start;
+  }
+  .channel-row:last-child{border-bottom:1px solid rgba(11,15,20,0.12);}
+  .channel-tag{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .channel-tag .swatch{
+    width:9px; height:9px;
+    border-radius:50%;
+    flex-shrink:0;
+  }
+  .channel-row h3{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:21px;
+    letter-spacing:-0.005em;
+  }
+  .channel-row p{
+    color:var(--ink);
+    opacity:0.68;
+    font-size:15px;
+    max-width:380px;
+  }
+
+  /* ---------- WHY / APPROACH ---------- */
+  .approach{
+    background:var(--ink);
+  }
+  .approach-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--hairline-soft);
+    border:1px solid var(--hairline-soft);
+  }
+  .approach-card{
+    background:var(--ink);
+    padding:38px 32px;
+    position:relative;
+  }
+  .approach-card .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--green);
+    letter-spacing:0.08em;
+  }
+  .approach-card h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:23px;
+    color:var(--white);
+    margin:14px 0 12px;
+    letter-spacing:-0.005em;
+  }
+  .approach-card p{
+    color:var(--slate);
+    font-size:15px;
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process{
+    background:var(--ink-soft);
+    border-top:1px solid var(--hairline-soft);
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .process-track{
+    position:relative;
+    padding-left:2px;
+  }
+  .process-line{
+    position:absolute;
+    left:23px; top:14px; bottom:14px;
+    width:1px;
+    background:linear-gradient(to bottom, var(--amber), var(--green));
+    opacity:0.4;
+  }
+  .process-step{
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:24px;
+    padding:28px 0;
+  }
+  .process-step .marker{
+    width:46px; height:46px;
+    border-radius:50%;
+    border:1px solid var(--hairline-soft);
+    background:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--amber);
+    z-index:1;
+  }
+  .process-step:last-child .marker{color:var(--green); border-color:rgba(62,224,140,0.3);}
+  .process-step h4{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:19px;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .process-step p{color:var(--slate); font-size:15px; max-width:520px;}
+
+  /* ---------- INDUSTRIES ---------- */
+  .industries{
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .industry-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:14px;
+  }
+  .industry-chip{
+    border:1px solid rgba(11,15,20,0.14);
+    border-radius:4px;
+    padding:20px 18px;
+    transition:border-color 0.2s ease, transform 0.15s ease;
+  }
+  .industry-chip:hover{border-color:var(--amber); transform:translateY(-2px);}
+  .industry-chip .num{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--slate-dark);
+  }
+  .industry-chip h4{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:17px;
+    margin-top:8px;
+  }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    background:linear-gradient(120deg, #11150f 0%, var(--ink) 60%);
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .cta-band::before{
+    content:"";
+    position:absolute;
+    bottom:-160px; left:50%;
+    transform:translateX(-50%);
+    width:800px; height:320px;
+    background:radial-gradient(ellipse, rgba(62,224,140,0.10) 0%, transparent 70%);
+  }
+  .cta-inner{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    max-width:680px;
+    margin:0 auto;
+  }
+  .cta-inner h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(32px, 4.2vw, 50px);
+    color:var(--white);
+    line-height:1.1;
+    letter-spacing:-0.01em;
+  }
+  .cta-inner p{
+    color:var(--slate);
+    margin:18px 0 32px;
+    font-size:17px;
+  }
+  .cta-inner .hero-actions{justify-content:center;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:var(--ink-soft);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+  }
+  .contact-card{
+    border:1px solid var(--hairline-soft);
+    border-radius:6px;
+    padding:36px;
+    background:var(--ink);
+  }
+  .contact-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 0;
+    border-bottom:1px solid var(--hairline-soft);
+  }
+  .contact-line:last-child{border-bottom:none;}
+  .contact-line .k{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate-dark);
+    letter-spacing:0.06em;
+  }
+  .contact-line .v{
+    font-size:16px;
+    color:var(--white);
+    font-weight:500;
+  }
+  .contact-line a.v:hover{color:var(--amber);}
+
+  .form-field{margin-bottom:18px;}
+  .form-field label{
+    display:block;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate);
+    margin-bottom:7px;
+    letter-spacing:0.04em;
+  }
+  .form-field input, .form-field select, .form-field textarea{
+    width:100%;
+    background:var(--ink-soft);
+    border:1px solid var(--hairline-soft);
+    border-radius:4px;
+    padding:12px 14px;
+    color:var(--white);
+    font-family:var(--body);
+    font-size:14.5px;
+    transition:border-color 0.2s ease;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{
+    border-color:var(--amber);
+    outline:none;
+  }
+  .form-field textarea{resize:vertical; min-height:90px;}
+  .form-submit{
+    width:100%;
+    background:var(--amber);
+    color:var(--ink);
+    border:none;
+    padding:14px;
+    border-radius:4px;
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:500;
+    margin-top:6px;
+    transition:background 0.2s ease;
+  }
+  .form-submit:hover{background:#ff7a30;}
+  .form-note{
+    font-size:12.5px;
+    color:var(--slate-dark);
+    margin-top:12px;
+    text-align:center;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:48px 0 36px;
+    border-top:1px solid var(--hairline-soft);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .footer-links{
+    display:flex;
+    gap:28px;
+    font-size:14px;
+    color:var(--slate);
+  }
+  .footer-links a:hover{color:var(--paper);}
+  .copyright{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--slate-dark);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; gap:48px;}
+    .funnel-wrap{height:300px; order:-1;}
+    .channel-row{grid-template-columns:1fr; gap:10px;}
+    .approach-grid{grid-template-columns:1fr;}
+    .industry-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr; gap:40px;}
+  }
+
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    nav{padding:16px 20px;}
+    .wrap{padding:0 20px;}
+    .hero{padding:130px 0 70px;}
+    .hero-meta{gap:24px; flex-wrap:wrap;}
+    section{padding:70px 0;}
+    .trust .wrap{flex-direction:column; align-items:flex-start; gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 6 L12 12 L21 6" stroke="#FF6A1A" stroke-width="1.6" stroke-linecap="round"/><path d="M3 12 L12 18 L21 12" stroke="#3EE08C" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/></svg>
+      </span>
+      Winlentmedya
+    </a>
+    <div class="nav-links">
+      <a href="#channels">Channels</a>
+      <a href="#approach">Approach</a>
+      <a href="#process">Process</a>
+      <a href="#industries">Industries</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Start a project</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot">●</span> META ADS — GOOGLE ADS — EMAIL</span>
+        <h1>We turn ad spend into <em>qualified leads,</em> not just clicks.</h1>
+        <p class="lede">Winlentmedya is a performance team running Meta, Google, and email campaigns for niche and ambitious brands — from first impression to a lead your sales team actually wants to call.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Book a free audit →</a>
+          <a href="#channels" class="btn-ghost">See what we run</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>3</strong>core channels, one funnel</div>
+          <div><strong>B2B + B2C</strong>niche specialists</div>
+          <div><strong>0</strong>generic playbooks</div>
+        </div>
+      </div>
+
+      <div class="funnel-wrap" aria-hidden="true">
+        <svg viewBox="0 0 460 420">
+          <!-- channel nodes -->
+          <circle cx="40" cy="70" r="5" fill="#FF6A1A"/>
+          <text x="58" y="65" class="channel-label" fill="#F7F4ED">META ADS</text>
+          <text x="58" y="80" class="channel-label" fill="#7C8B98" font-size="10">paid social</text>
+
+          <circle cx="40" cy="210" r="5" fill="#FF6A1A"/>
+          <text x="58" y="205" class="channel-label" fill="#F7F4ED">GOOGLE ADS</text>
+          <text x="58" y="220" class="channel-label" fill="#7C8B98" font-size="10">search + display</text>
+
+          <circle cx="40" cy="350" r="5" fill="#FF6A1A"/>
+          <text x="58" y="345" class="channel-label" fill="#F7F4ED">EMAIL</text>
+          <text x="58" y="360" class="channel-label" fill="#7C8B98" font-size="10">nurture + retain</text>
+
+          <!-- flow lines converging -->
+          <path d="M 150 70 C 230 70, 230 210, 300 210" fill="none" stroke="#FF6A1A" stroke-width="1.5" class="flow-line" opacity="0.65"/>
+          <path d="M 150 210 C 220 210, 220 210, 300 210" fill="none" stroke="#FF6A1A" stroke-width="1.5" class="flow-line" opacity="0.65"/>
+          <path d="M 150 350 C 230 350, 230 210, 300 210" fill="none" stroke="#FF6A1A" stroke-width="1.5" class="flow-line" opacity="0.65"/>
+
+          <!-- traveling pulse dots -->
+          <circle r="3" fill="#FFB27A" class="pulse-dot">
+            <animateMotion dur="2.6s" repeatCount="indefinite" path="M 150 70 C 230 70, 230 210, 300 210"/>
+          </circle>
+          <circle r="3" fill="#FFB27A" class="pulse-dot">
+            <animateMotion dur="3.1s" repeatCount="indefinite" path="M 150 350 C 230 350, 230 210, 300 210"/>
+          </circle>
+
+          <!-- merge point -->
+          <circle cx="300" cy="210" r="4" fill="#FF6A1A"/>
+
+          <!-- single stream to lead -->
+          <path d="M 300 210 L 380 210" fill="none" stroke="#3EE08C" stroke-width="2" class="flow-line lead-glow"/>
+
+          <!-- lead marker -->
+          <g class="lead-glow">
+            <rect x="382" y="188" width="64" height="44" rx="4" fill="none" stroke="#3EE08C" stroke-width="1.4"/>
+            <text x="414" y="207" text-anchor="middle" class="channel-label" fill="#3EE08C" font-size="9">QUALIFIED</text>
+            <text x="414" y="219" text-anchor="middle" class="channel-label" fill="#3EE08C" font-size="9">LEAD</text>
+          </g>
+
+          <!-- baseline rule -->
+          <line x1="0" y1="395" x2="460" y2="395" stroke="#1E2730" stroke-width="1"/>
+          <text x="0" y="412" class="channel-label" fill="#4B5560" font-size="10">THREE CHANNELS. ONE PIPELINE.</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust" style="padding:36px 0;">
+    <div class="wrap">
+      <span class="trust-label">BUILT FOR NICHE & SPECIALIST BRANDS IN —</span>
+      <div class="trust-tags">
+        <span>Home services</span>
+        <span>Healthcare & clinics</span>
+        <span>B2B SaaS</span>
+        <span>Real estate</span>
+        <span>Professional services</span>
+        <span>E-commerce</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNELS -->
+  <section class="channels" id="channels">
+    <div class="wrap">
+      <div class="section-head dark-on-paper">
+        <span class="eyebrow">WHAT WE RUN</span>
+        <h2>Every channel, pointed at one outcome.</h2>
+        <p>We don't sell "awareness" or "leads" as separate products — we build the system that moves a stranger from first impression to booked call, and we run the channel that fits your funnel stage.</p>
+      </div>
+
+      <div class="channel-rail">
+        <div class="channel-row">
+          <div class="channel-tag"><span class="swatch" style="background:#FF6A1A;"></span>META ADS</div>
+          <h3>Facebook & Instagram campaigns built for intent, not just impressions</h3>
+          <p>Audience research, creative testing, and lead-form or landing-page funnels tuned for your niche — built to qualify before the click ever reaches your sales team.</p>
+        </div>
+        <div class="channel-row">
+          <div class="channel-tag"><span class="swatch" style="background:#FF6A1A;"></span>GOOGLE ADS</div>
+          <h3>Search & display campaigns that catch demand at the moment it appears</h3>
+          <p>Keyword strategy, conversion tracking, and landing pages built to match search intent — so you're visible exactly when someone is ready to buy.</p>
+        </div>
+        <div class="channel-row">
+          <div class="channel-tag"><span class="swatch" style="background:#3EE08C;"></span>EMAIL</div>
+          <h3>Nurture sequences that turn a maybe into a yes</h3>
+          <p>Lifecycle flows, list segmentation, and re-engagement campaigns that keep leads warm long after the ad click — and bring cold ones back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">WHY BRANDS WORK WITH US</span>
+        <h2>No playbooks borrowed from someone else's industry.</h2>
+        <p>Niche businesses get burned by generic agencies running the same template across every client. We build the funnel around your buyer, not the other way around.</p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-card">
+          <span class="tag">FOR YOUR NICHE</span>
+          <h3>Built around your buyer</h3>
+          <p>We study how your specific customer actually searches, scrolls, and decides — then build creative and targeting around that, not a generic template.</p>
+        </div>
+        <div class="approach-card">
+          <span class="tag">FULL FUNNEL</span>
+          <h3>Awareness to close, covered</h3>
+          <p>From a cold Meta audience to a warmed-up inbox, we manage every stage so leads don't fall into the gap between channels.</p>
+        </div>
+        <div class="approach-card">
+          <span class="tag">PROOF, NOT PROMISES</span>
+          <h3>Transparent reporting, weekly</h3>
+          <p>Cost per lead, cost per qualified lead, and channel-by-channel performance — in plain numbers, no vanity metrics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">HOW WE START</span>
+        <h2>From first call to live campaigns in days, not months.</h2>
+      </div>
+
+      <div class="process-track">
+        <div class="process-line" aria-hidden="true"></div>
+        <div class="process-step">
+          <div class="marker">①</div>
+          <div>
+            <h4>Audit & strategy call</h4>
+            <p>We look at your current funnel, your offer, and your market — and tell you honestly where the biggest lead-gen opportunity is.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="marker">②</div>
+          <div>
+            <h4>Channel & creative build</h4>
+            <p>We set up tracking, build the campaigns, and write the creative — Meta, Google, email, or a combination — matched to your buyer's journey.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="marker">③</div>
+          <div>
+            <h4>Launch & optimize</h4>
+            <p>Campaigns go live. We watch cost-per-lead and quality daily in the first weeks, cutting what doesn't work and scaling what does.</p>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="marker">→</div>
+          <div>
+            <h4>Report & scale</h4>
+            <p>Weekly reporting in plain language, and a clear plan for scaling spend once we've proven the cost per qualified lead works for your margins.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries" id="industries">
+    <div class="wrap">
+      <div class="section-head dark-on-paper">
+        <span class="eyebrow">WHO WE WORK WITH</span>
+        <h2>Built for businesses that don't fit a generic template.</h2>
+        <p>If your customer journey is unusual, regulated, considered, or just doesn't look like a typical e-commerce funnel — that's exactly where we do our best work.</p>
+      </div>
+
+      <div class="industry-grid">
+        <div class="industry-chip"><span class="num">01</span><h4>Home & trade services</h4></div>
+        <div class="industry-chip"><span class="num">02</span><h4>Healthcare & clinics</h4></div>
+        <div class="industry-chip"><span class="num">03</span><h4>B2B & SaaS</h4></div>
+        <div class="industry-chip"><span class="num">04</span><h4>Real estate</h4></div>
+        <div class="industry-chip"><span class="num">05</span><h4>Legal & financial services</h4></div>
+        <div class="industry-chip"><span class="num">06</span><h4>Education & coaching</h4></div>
+        <div class="industry-chip"><span class="num">07</span><h4>E-commerce & DTC</h4></div>
+        <div class="industry-chip"><span class="num">08</span><h4>Something more niche</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <h2>Open for business — starting with a free audit.</h2>
+      <p>Tell us about your brand and what "a good lead" looks like for you. We'll show you where the gaps are before you spend a dollar with us.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a free audit →</a>
+        <a href="mailto:business@winlentmedya.com" class="btn-ghost">Email us directly</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">GET IN TOUCH</span>
+        <h2 style="font-family:var(--display); font-weight:500; font-size:clamp(28px,3.4vw,38px); color:#fff; margin:14px 0 28px; letter-spacing:-0.01em;">Tell us about your brand. We'll tell you what we'd run first.</h2>
+
+        <div class="contact-card">
+          <div class="contact-line">
+            <span class="k">EMAIL</span>
+            <a class="v" href="mailto:business@winlentmedya.com">business@winlentmedya.com</a>
+          </div>
+          <div class="contact-line">
+            <span class="k">RESPONSE TIME</span>
+            <span class="v">Within 1 business day</span>
+          </div>
+          <div class="contact-line">
+            <span class="k">SERVICES</span>
+            <span class="v">Meta Ads · Google Ads · Email</span>
+          </div>
+          <div class="contact-line">
+            <span class="k">AVAILABILITY</span>
+            <span class="v" style="color:#3EE08C;">Open for new clients</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <form class="contact-card" onsubmit="event.preventDefault(); this.querySelector('.form-submit').textContent='Sent — we\'ll be in touch'; this.querySelector('.form-submit').style.background='#3EE08C';" action="mailto:business@winlentmedya.com" method="post" enctype="text/plain">
+          <div class="form-field">
+            <label for="name">Your name</label>
+            <input id="name" type="text" name="name" placeholder="Jordan Lee" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Work email</label>
+            <input id="email" type="email" name="email" placeholder="jordan@yourbrand.com" required>
+          </div>
+          <div class="form-field">
+            <label for="biz">Business / industry</label>
+            <input id="biz" type="text" name="business" placeholder="e.g. dental clinic, roofing, SaaS">
+          </div>
+          <div class="form-field">
+            <label for="channel">What are you looking to run?</label>
+            <select id="channel" name="channel">
+              <option>Meta Ads</option>
+              <option>Google Ads</option>
+              <option>Email campaigns</option>
+              <option>A mix — not sure yet</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="msg">Tell us a bit about your goals</label>
+            <textarea id="msg" name="message" placeholder="What does a qualified lead look like for you?"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Request free audit →</button>
+          <p class="form-note">Opens your email client addressed to business@winlentmedya.com</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <a href="#top" class="logo" style="font-size:17px;">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 6 L12 12 L21 6" stroke="#FF6A1A" stroke-width="1.6" stroke-linecap="round"/><path d="M3 12 L12 18 L21 12" stroke="#3EE08C" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/></svg>
+      </span>
+      Winlentmedya
+    </a>
+    <div class="footer-links">
+      <a href="#channels">Channels</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="mailto:business@winlentmedya.com">business@winlentmedya.com</a>
+    </div>
+    <span class="copyright">© 2026 Winlentmedya. All rights reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
